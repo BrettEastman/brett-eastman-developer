@@ -1,5 +1,5 @@
 <script>
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 
 	/**
 	 * @typedef {Object} Props
@@ -17,8 +17,8 @@
 		ogImage = '/images/Brett-headshot.jpeg'
 	} = $props();
 
-	let fullUrl = $derived($page.url.href);
-	let fullImageUrl = $derived(new URL(ogImage, $page.url.origin).href);
+	let fullUrl = $derived(page.url.href);
+	let fullImageUrl = $derived(new URL(ogImage, page.url.origin).href);
 </script>
 
 <svelte:head>
